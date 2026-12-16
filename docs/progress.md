@@ -49,6 +49,39 @@ story, with its tests and pictures, is in that repository's `docs/progress.md` a
 - 2026-11-25: the SFTP paths are underlined fields (the dock's and both panes'). In a
   space two clicks select a word, three the line, and Shift and a click reaches from the
   selection there is (Quadra's fix; `tests/select.rs`).
+- 2026-12-16: a link's two dialogs are 440 wide (360 before), and the target and the text
+  are each in a box of their own as tall as a field, in the mono face, the warning's target
+  in the warning colour (`links.rs`; the shots `link` and
+  `link-warn`).
+- 2026-12-16: Quadra at `e67c49c` (from `adbed23`; nothing of OneTerm's code changed for it).
+  The link under the pointer while Ctrl is held is in the link colour as well as underlined,
+  with Semantic highlighting off too (Quadra's issue 65). Not looked at in a window.
+- 2026-12-16: a link on several rows is asked about in the ordinary way on any of its rows
+  (a URL the terminal wrapped, or an OSC 8 link whose rows read together are the target, as
+  a multiplexer draws it: the case of issue 11), and `http` shown for `https` of one host is
+  no mismatch: the hosts alone are compared. This takes the place of the row and scheme
+  rules of the entry below. A row is still warned of where the rows of an OSC 8 link are not
+  its target together and the row begins as an address of another host (`tests/links.rs`).
+  Run against a real multiplexer, 2026-12-16 (`tests/links_tmux.rs`, by hand: it needs WSL
+  with tmux): tmux 3.6 behind a real pseudo console draws a long link in a pane of a split
+  window, one OSC 8 link with `id=tmux1` over six rows that do not wrap; the row that begins
+  `https://sdk.example.org/` is asked about with the target in full, and the same test on
+  v0.7.2's source showed the warning of the issue. tmux writes its socket in WSL's own
+  `/tmp`. Not seen: the underline over all the rows (Quadra's tests have it), a window, herdr.
+- 2026-12-15: a link is asked about before it opens, whatever it is (Open link?), and one
+  whose text names another scheme or host is warned of in a dialog of its own (Link does not
+  match its text); each is a setting of Security & lock, Links, on at first
+  (`security.confirm_links`, `security.warn_link_mismatch`; `tests/links.rs`). The scheme is
+  compared now, where the text gives one; before, the host alone was, and an `https` link
+  opened at once. The row pressed of a link on several rows is compared too (Quadra at
+  `adbed23`, its issue 64): one that begins as an address of its own, of another scheme or
+  host than the target, is warned of with its own words, also where the rows together are
+  the target (the case of issue 11 warns again, by the user's decision). Known limit: a row
+  that names a host with no scheme is not told from the rows of a wrapped URL.
+- 2026-12-15: Quadra at `ac8aadb` (from `c6683ed`; nothing of OneTerm's code changed for it).
+  An OSC 8 link a multiplexer drew over rows that do not wrap is one link: all its rows are
+  underlined (issue 11; `tests/links.rs`). Whether a row of it is a mismatch is the entry
+  above. Not run in a window with a multiplexer.
 - 2026-11-27: a long target (a user that is a token) is said by its end in the `+` menu's
   Recent, the folded tab's tooltip and the dock's header: it wrapped over the rows beside
   it (`tests/long_target.rs`). The menu's row and the header are cut by the kit, at their

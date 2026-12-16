@@ -143,6 +143,7 @@ fn space_view(model: &Model, tab: Tab, space: Space) -> quadra::Div {
         }
     };
     let links = Links::here(model);
+    let (asks, warns) = links.dialogs();
     // A tab of one space shows no header: the tab says what it would.
     let many = move || tab.spaces.try_with(|it| it.len() > 1).unwrap_or(false);
     let header = row()
@@ -202,7 +203,8 @@ fn space_view(model: &Model, tab: Tab, space: Space) -> quadra::Div {
                 ))
                 .child(flash(&s)),
         )
-        .child(links.dialog())
+        .child(asks)
+        .child(warns)
 }
 
 /// The tint over the space while its bell flashes; not displayed otherwise, so the pointer

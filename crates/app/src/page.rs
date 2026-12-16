@@ -228,6 +228,19 @@ fn groups(p: Prefs, d: Prefs, model: &Model) -> Vec<Vec<SettingsGroup>> {
                     switch(p.clipboard_read),
                 )
                 .back(p.clipboard_read, d.clipboard_read),
+            SettingsGroup::new("Links")
+                .row(
+                    "Ask before opening a link",
+                    "Off, only http links and unusual ports are asked about.",
+                    switch(p.confirm_links),
+                )
+                .back(p.confirm_links, d.confirm_links)
+                .row(
+                    "Warn about a mismatched link",
+                    "When a link shows one site's address and opens another's.",
+                    switch(p.warn_links),
+                )
+                .back(p.warn_links, d.warn_links),
         ],
         vec![keys],
         vec![advanced, files::network(p, d)],

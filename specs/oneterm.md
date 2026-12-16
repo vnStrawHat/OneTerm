@@ -230,12 +230,56 @@ channel's colour in the top right corner of its box, 2 px from its edges. A spac
 channel when its program ends or it closes. Membership is not saved.
 
 Links (Quadra's specs/18, "Input") open on Ctrl+click, or Open link in the menu, through the app's policy,
-a pure function of the target and the visible text: `https` opens through the shell's `Opener`;
-`http`, a port that is not the scheme's own, or an OSC 8 link whose visible text looks like an
-address of another host (a word like "click here" is no address) first asks, in a dialog that
-shows the target (and the text when they differ), Open or Cancel; any other scheme, an address
-with no host after `//`, a control, space or direction character, a user or password in the
-address, or a target over 256 KiB is refused, with a card saying why.
+a pure function of the target and the visible text, and two settings (the user's decisions,
+2026-12-15; Settings, Security & lock, the group **Links**, both on):
+
+- **Ask before opening a link** (`security.confirm_links`): every link is asked about first,
+  whatever it is, in the dialog **Open link?** (`Open this link in the browser?` over the
+  target, Open or Cancel). Off, an `https` link opens at once through the shell's `Opener`; `http` and a
+  port that is not the scheme's own are still asked about, as before the setting.
+- **Warn about a mismatched link** (`security.warn_link_mismatch`): an
+  OSC 8 link whose visible text looks like an address (a word like "click here" is none)
+  of another host than its target's is asked about in a dialog of its own,
+  **Link does not match its text** (`This link shows` over the text, `but opens` over the
+  target, Open in the danger colour, or Cancel), which takes the place of the first: the two
+  must not look alike, since the first is answered by habit. The hosts alone are compared,
+  not the address in full and not the scheme (the user's decision, 2026-12-16: `http` shown
+  for `https` of one host is no mismatch; an `http` target is asked about whatever the
+  settings): the host in lower case without `www.`, a user or the port. A `\` in the target
+  ends its host as a `/` does, as a browser reads it, and a target whose host cannot be read
+  is another host. Off, such a link is as any other.
+
+In both dialogs what the program wrote (the target, the text) is set apart from the app's
+words (the user's decision, 2026-12-16): in the mono face in a box of its own, one line of
+which is no taller than a field, wrapped, at most 300 characters of it; the target in the
+warning is in the warning colour. The dialogs are 440 wide.
+
+While Ctrl is held over a link, its cells are underlined and in the link colour, the one
+Semantic highlighting gives a URL, with that setting off too (Quadra's, its issue 65).
+
+Whatever the settings, any other scheme, an address with no host after `//`, a control,
+space or direction character, a user or password in the address, or a target over 256 KiB
+is refused, with a card saying why. The menu's Open link is asked about as Ctrl+click is.
+
+**A link on several rows** (the user's decision, 2026-12-16, in the place of 2026-12-15's;
+issue 11): one address on several rows is one link, and a press on any of its rows is as a
+press on any other, wherever the rows are cut. So is a URL in the text that the terminal
+wrapped, and an OSC 8 link a program drew over rows it placed itself (a multiplexer's pane
+wraps none of them) whose rows read together are the target: all its rows are underlined,
+it has no text of its own, and no row of it is a mismatch, the one that begins
+`https://sdk.example.org/..` in the middle of the target neither. The question shows the
+target in full. Known limit, the price of that: with the question off, a press on such a row
+opens the target at once, though the row alone reads as another site's address.
+Where the rows of an OSC 8 link are not the target together, Quadra gives the pressed row's
+own words as the text (`TermLink::row` says they are a row's): a piece cut where its program
+chose, read as an address only when it begins as one (`scheme://`) that the target does not
+begin with, so a row that is a file's name (`authcode.html`) is no mismatch and a row that
+is `https://sdk.example.org/..` of a link to another host is. Known limits of such a row: one
+that names a host with no scheme before it (`good.test/login`) is not told from a piece, nor
+is one the target begins with whose host goes on (`https://good.test` shown, the target
+`https://good.test.evil.test/`); both are asked about as any link, with the target in full. Pieces of an address with
+other words on a row between them are not one link: each row is read alone (in the text,
+the first is the address it shows and a piece that is no address is no link).
 
 ## Find
 
@@ -426,7 +470,8 @@ after 3 unanswered from 1 to 20), SFTP (the downloads folder), Notifications & s
 and frames a second, on: `window().frames()` counted each second), and whether the SFTP dock is
 open is kept for each kind of tab that shows (a local shell's, closed at first; an SSH space's,
 open): it follows the tab, and opening or closing it is remembered for the kind,
-Security & lock (Lock now while a password is set; and whether programs may read the clipboard by OSC 52, off), Terminal's
+Security & lock (Lock now while a password is set; whether programs may read the clipboard by OSC 52, off; and Links: Ask before opening a
+link and Warn about a mismatched link, both on), Terminal's
 Logging (log new local shells, log new SSH spaces, both off; the folder, typed or chosen in the
 system's dialog, empty for `session-logs` in the app's data folder; the formats shown, fixed; append or overwrite; a file `<name>_YYYY-MM-DD_HH-MM-SS.log` a space,
 its name the shell's or the host's, lines stamped in local time; a space's menu has Start or Stop

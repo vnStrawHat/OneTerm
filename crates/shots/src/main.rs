@@ -7,14 +7,15 @@
 //! Scenes: main, collapsed, horizontal, menu, connect, add, settings, lock, sftp, gutter (main
 //! with the terminals' gutter on), usage (the pointer resting on RAM: its card), find (the
 //! find bar over the focused space, a word typed), page-0 to page-10 (each page of the
-//! settings), and the
-//! Connect dialogs: ask-connecting, ask-host, ask-sign-in, ask-failed (`asks.rs`); the editor
+//! settings), and the Connect dialogs: ask-connecting, ask-host, ask-sign-in, ask-failed (`asks.rs`); the editor
 //! space: edit, edit-diff, and on the same server properties (an entry's Properties) and lost
 //! (a connection lost) (`edits.rs`); palette (the command palette); channels,
-//! channels-folded and channels-strip (tabs in input channels, in each layout of the tabs).
+//! channels-folded and channels-strip (tabs in input channels, in each layout of the tabs);
+//! link and link-warn (a link's dialogs, `links.rs`).
 
 mod asks;
 mod edits;
+mod links;
 mod png;
 
 use std::cell::RefCell;
@@ -167,6 +168,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         .chain(&PAGES)
         .chain(&asks::SCENES)
         .chain(&edits::SCENES)
+        .chain(&links::SCENES)
         .filter(|it| only.is_empty() || only.iter().any(|o| o == *it))
     {
         let platform = HeadlessPlatform::new();
@@ -197,11 +199,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             // The local pane lists a folder of the project, not the user's Downloads.
             let local = std::path::absolute(".tmp/shots/oneterm-local").unwrap_or_default();
             let _ = std::fs::create_dir_all(local.join("deploy"));
-            let _ = std::fs::write(
-                local.join("config.yaml"),
-                "env: prod
-",
-            );
+            let _ = std::fs::write(local.join("config.yaml"), "env: prod\n");
             settings.value("sftp.downloads", String::new()).set(local.display().to_string());
             provide(settings);
             // The app's folders in the project, for a file edited: downloaded there.
@@ -285,6 +283,9 @@ fn main() -> Result<(), Box<dyn Error>> {
                     pass(&platform, &mut app, 75);
                     std::thread::sleep(Duration::from_millis(20));
                 }
+            }
+            link if links::SCENES.contains(&link) => {
+                links::start(link, &made.borrow(), &platform, &mut app, window)
             }
             edit if edits::SCENES.contains(&edit) => edits::start(&model, edit, &platform, &mut app, window),
             _ => {}

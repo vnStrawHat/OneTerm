@@ -96,6 +96,9 @@ pub struct Prefs {
     pub lock_after: Signal<f64>,
     /// Programs may read the clipboard by OSC 52.
     pub clipboard_read: Signal<bool>,
+    /// A link is asked about before it opens; one whose text names another address is warned of.
+    pub confirm_links: Signal<bool>,
+    pub warn_links: Signal<bool>,
     /// Saved hosts and recent targets, rows of words (`hosts.rs`).
     pub hosts: Signal<Vec<Vec<String>>>,
     pub recent: Signal<Vec<Vec<String>>>,
@@ -186,6 +189,8 @@ impl Prefs {
             show_fps: s.value("status_bar.fps", true),
             lock_after: s.value("security.lock_after_minutes", 10.0),
             clipboard_read: s.value("security.allow_clipboard_read", false),
+            confirm_links: s.value("security.confirm_links", true),
+            warn_links: s.value("security.warn_link_mismatch", true),
             hosts: s.value("ssh.hosts", Vec::new()),
             recent: s.value("ssh.recent", Vec::new()),
             ssh_keys: s.value("ssh.keys", Vec::new()),
