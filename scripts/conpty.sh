@@ -22,7 +22,8 @@ if [ ! -f "$unpacked/runtimes/win-x64/native/conpty.dll" ]; then
 	fi
 	echo "$sha256 *$package" | sha256sum -c --quiet - || { echo "conpty: $package is not the pinned package" >&2; rm -f "$package"; exit 1; }
 	rm -rf "$unpacked"
-	unzip -q -o "$package" -d "$unpacked"
+	# Python unpacks it: not every Git Bash has unzip (the runner image windows-2025-vs2026).
+	python -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$package" "$unpacked"
 fi
 folders=("$@")
 target="${CARGO_TARGET_DIR:-$root/target}"
