@@ -7,7 +7,7 @@ use quadra_term::ProgramState;
 use quadra_term::vt::Progress;
 
 use crate::model::Tab;
-use crate::signals::{percent, state_word};
+use crate::signals::percent;
 
 /// A state's icon, outlined in its colour, and what a reader hears of it; none for idle.
 fn state_look(state: ProgramState) -> Option<(&'static str, quadra::Token, &'static str)> {
@@ -161,44 +161,31 @@ pub(crate) fn progress_bar(tab: Tab, bottom: f32) -> impl View {
         .child(fill)
 }
 
-/// What a space's header says at its right: its progress in the accent, its state's icon and
-/// label in the state's colour (`deploy blocked`), then the link's note (a remote one's
-/// latency); with no state and no note, the program's title.
+/// What a space's header says at its right: its progress in the accent, its state's icon in
+/// the state's colour, then the link's note (a remote one's latency), else the program's
+/// title: a state takes no word's place.
 pub(crate) fn header_signal<F: Fn() -> String + 'static>(
     s: &quadra_term::Session,
     prefs: crate::prefs::Prefs,
     title: F,
 ) -> impl View + use<F> {
-    let (status, progress, note, name) = (s.status(), s.progress(), s.link_note(), s.status_name());
+    let (status, progress, note) = (s.status(), s.progress(), s.link_note());
     // The settings say whether the header shows states.
     let status =
         quadra::memo(move || if prefs.status_shown.get() == 0 { status.get() } else { ProgramState::Idle });
-    let mark = dynamic(move || {
-        let (Some(face), Some(word)) = (state_icon(status.get(), 12.0), state_word(status.get())) else {
-            return AnyView::new(div());
-        };
-        let color = state_look(status.get()).map_or(token::TEXT_2, |it| it.1);
-        let label = move || match name.get() {
-            name if name.is_empty() => word.to_string(),
-            name => format!("{name} {word}"),
-        };
-        AnyView::new(
-            row()
-                .align_items(Align::Center)
-                .gap(token::SPACE_XS)
-                .text_color(color)
-                .child(face)
-                .child(text(label)),
-        )
-    });
-    let named = div().child(text(move || {
-        let quiet = state_word(status.get()).is_none() && note.with(String::is_empty);
-        if quiet { title() } else { String::new() }
-    }));
+    let mark =
+        dynamic(move || state_icon(status.get(), 12.0).map_or_else(|| AnyView::new(div()), AnyView::new));
+    let named = div().child(text(move || if note.with(String::is_empty) { title() } else { String::new() }));
     let note = div().font_family(fonts::MONO).child(text(move || note.get()));
     let part = div()
         .font_family(fonts::MONO)
         .text_color(token::ACCENT)
         .child(text(move || progress.get().and_then(percent).map(|n| format!("{n}%")).unwrap_or_default()));
-    quadra_design::hstack().shrink(0.0).child(part).child(mark).child(note).child(named)
+    // The icon is 4 px before the words, whichever of the two there are.
+    let said = row()
+        .align_items(Align::Center)
+        .gap(token::SPACE_XS)
+        .child(mark)
+        .child(row().child(note).child(named));
+    quadra_design::hstack().shrink(0.0).child(part).child(said)
 }

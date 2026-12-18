@@ -53,21 +53,21 @@ impl App {
 fn a_status_shows_on_the_tab_and_the_header_and_stays_once_its_tab_was_shown() {
     let mut a = app();
     a.key(Key::D, Mods::CTRL);
-    a.feed(0, b"\x1b]7501;state=working:id=build\x07");
+    a.feed(0, b"\x1b]0;wf-coder\x07\x1b]7501;state=working:id=build\x07");
     let turning = |n: &quadra_tree::SemanticNode| {
         n.semantics.role == Role::ProgressBar && n.semantics.name == "Working"
     };
     assert_eq!(a.h.query(turning).len(), 2, "the tab's spinner and the header's, the kit's that turns");
-    assert!(a.says("build working"), "the header's label: the record's id and its state");
+    assert!(a.says("wf-coder") && !a.says("build working"), "the icon stands before the title, which stays");
     a.feed(0, b"\x1b]7501;state=done:id=build\x07");
-    assert!(a.says("Done") && a.says("build done"));
+    assert!(a.says("Done") && a.says("wf-coder") && !a.says("build done"));
     a.key(Key::T, Mods::CTRL);
     a.feed(2, b"\x1b]0;other\x07");
     a.h.get_by_role(Role::Tab, "Terminal").click();
     a.h.settle();
-    assert!(a.says("Done") && a.says("build done"), "the state stays as the program last said it");
+    assert!(a.says("Done") && a.says("wf-coder"), "the state stays as the program last said it");
     a.feed(0, b"\x1b]7501;state=clear\x07");
-    assert!(!a.says("build done"), "until the program clears it");
+    assert!(!a.says("Done") && a.says("wf-coder"), "until the program clears it");
 }
 
 #[test]

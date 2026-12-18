@@ -60,7 +60,7 @@ pub use notify::abilities;
 pub use prefs::{KIT_THEME, Prefs, theme};
 pub use remote::{remote_shell, remote_shell_with};
 pub use shells::{Launch, Remote, Shell};
-pub use signals::{percent, state_word};
+pub use signals::percent;
 pub use updates::{Update, Updates};
 pub use usage::Clock;
 

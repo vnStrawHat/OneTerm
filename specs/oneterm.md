@@ -194,8 +194,9 @@ layout is not saved. A space is a terminal, or the editor of a remote file (M9, 
 OneTerm"): that one runs no program and is in no input channel; it is not saved either. Each space of a tab of two or more has an 18 px header (a tab of one space has none) in 12 px on the panel colour (a line of 16 over one pixel, so its words stand in the middle of the 17 its line leaves and both faces share a baseline), a 1 px line along its bottom (inside the 18 px): where it is on the left,
 in mono (the cwd, after `user@host:` for a remote space; a shell that has said no cwd, its
 title after `user@host`, the title alone when it says who already; in the text colour while focused), its
-signal on the right (a progress percentage in mono; the state's 12 px icon and a label in the
-state's colour, `deploy blocked`, then the latency in mono; with no state the latency, else the
+signal on the right (a progress percentage in mono; the state's 12 px icon in the state's
+colour, with no word: it stands before what the header says there and takes nothing's place;
+then the latency in mono, else the
 program's title, a program's path shortened to its name as in a tab's title (`cmd.exe - ping
 x`); a local space whose program has given no title yet shows its shell's name from the start,
 `Command Prompt`, `PowerShell 7`, or a typed program's file name).
@@ -337,7 +338,7 @@ all on but where it says. A change applies at once (`Engine::set_config`).
 
 | Signal | Tab | Space header | Bar | Else |
 |---|---|---|---|---|
-| OSC 7501 status | the state's icon at the end, each state its own shape, outlined in its colour (14 px): blocked a `?` in a circle (warn, `Blocked, needs permission`), done a check in a circle (ok, `Done`), error a cross in a circle (error), working a spinner arc (accent; a progress shows in its place); else nothing: OSC 7501 shows only what a program sent, and idle shows none | the state's icon and a label in its colour: the record's id and the state (`deploy blocked`, `Session::status_name`) | | |
+| OSC 7501 status | the state's icon at the end, each state its own shape, outlined in its colour (14 px): blocked a `?` in a circle (warn, `Blocked, needs permission`), done a check in a circle (ok, `Done`), error a cross in a circle (error), working a spinner arc (accent; a progress shows in its place); else nothing: OSC 7501 shows only what a program sent, and idle shows none | the state's icon in its colour, before the latency or the program's title, which stay; no word of the state, and the record's id is said by the bar alone | | |
 | OSC 9;4 progress | the percentage in mono and the accent at the end, a 2 px accent bar along the row's lower seam | the percentage | `build`, a 56 px line and the percentage | |
 | BEL in an unfocused space | a bell icon in the error colour at the end (`Bell rang`) | | the title bar's count | |
 | OSC 9, 777, 99 notification | | | the title bar's count | a card at the window's bottom right above the status bar (the title, the text, the tab and the sequence: `OSC 9`, `OSC 777` or `OSC 99`), 6 s or until dismissed (setting) |

@@ -47,17 +47,6 @@ impl Tab {
     }
 }
 
-/// The word a state is said with, none for idle.
-pub fn state_word(state: ProgramState) -> Option<&'static str> {
-    match state {
-        ProgramState::Idle => None,
-        ProgramState::Done => Some("done"),
-        ProgramState::Working => Some("working"),
-        ProgramState::Error => Some("error"),
-        ProgramState::Blocked => Some("blocked"),
-    }
-}
-
 /// The part done of a progress, in percent, or none when it has no part (indeterminate).
 pub fn percent(progress: Progress) -> Option<u8> {
     match progress {

@@ -49,6 +49,9 @@ story, with its tests and pictures, is in that repository's `docs/progress.md` a
 - 2026-11-25: the SFTP paths are underlined fields (the dock's and both panes'). In a
   space two clicks select a word, three the line, and Shift and a click reaches from the
   selection there is (Quadra's fix; `tests/select.rs`).
+- 2026-12-18: a state a program gave (OSC 7501) is its icon before the title in a space's
+  header, and the title stays: the state's label (`working`, `build working`) took its
+  place (`tests/signals.rs`). The record's id is said by the status bar's meter alone.
 - 2026-12-16: a link's two dialogs are 440 wide (360 before), and the target and the text
   are each in a box of their own as tall as a field, in the mono face, the warning's target
   in the warning colour (`links.rs`; the shots `link` and
