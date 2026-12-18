@@ -52,6 +52,11 @@ story, with its tests and pictures, is in that repository's `docs/progress.md` a
 - 2026-12-18: a state a program gave (OSC 7501) is its icon before the title in a space's
   header, and the title stays: the state's label (`working`, `build working`) took its
   place (`tests/signals.rs`). The record's id is said by the status bar's meter alone.
+  Known limit, of a build with no console host beside it (`cargo run` before
+  `scripts/conpty.sh`): the system's host gives a program no answer to `OSC 7501 ; ?`, so
+  Claude Code reports no state there (the same binary answered with the bundled host).
+  Run with Claude Code 2.1.352, by hand: while it ran a command, the tab had its busy line
+  with the bundled host and nothing with the system's.
 - 2026-12-16: a link's two dialogs are 440 wide (360 before), and the target and the text
   are each in a box of their own as tall as a field, in the mono face, the warning's target
   in the warning colour (`links.rs`; the shots `link` and

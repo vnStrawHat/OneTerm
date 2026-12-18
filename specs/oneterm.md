@@ -1097,6 +1097,10 @@ OneTerm's folder holds `conpty.dll` and `OpenConsole.exe` beside `oneterm.exe` (
 `target/debug`, `target/release`, `target/dist` and `target/dist/examples`, or to the
 folders given; `scripts/build-release.sh` puts them in the package, and the licence's notice
 (`scripts/notices/conpty.txt`) into its notices. Without them every space still runs, on the system's host.
+That host hands a program no answer to what it asks the terminal with an OSC: a program that asks
+whether the terminal has the status protocol (`OSC 7501 ; ?`, as Claude Code does) hears nothing
+and reports no state, on the tab or in the header. A build run from `target/debug` shows states
+only after `scripts/conpty.sh` (seen 2026-12-18, Windows 26300: the same binary, the two hosts).
 
 ### M10 in detail
 
